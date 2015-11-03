@@ -1,0 +1,57 @@
+Usage
+=============
+An example wrapper script is given as example_wrapper.py, in the top level directory. Main programs are installed into bin.
+
+Count your kmers
+--------------
+First you'll need to count the kmers which are present in your samples, which is best done from fasta files of assembled reads. If possible, we recommend the use of [distributed string mining](https://github.com/HIITMetagenomics/dsm-framework) as this is memory efficient and selects kmer size based on entropy, rather than being a fixed arbitrary word length.
+
+If this is not possible, use [dsk](http://minia.genouest.org/dsk/) to count your kmers, followed by the combineKmers program we provide:
+
+    dsk -file sample1_contigs.fa -abundance-min 1 -out sample1_dsk
+    dsk2ascii -file sample1_dsk.h5 -out sample1_dsk.txt
+    ./combineKmers -r 21mer_samples.txt -o all_21mers_new --min_samples 2
+
+The final step is fairly memory intensive. Taking the union of 21mers in 3000 samples took around 25Gb of RAM and about 90 minutes, however this step only needs to be completed once.
+
+If using dsk, we've found using kmers between 21 and 41 seems to work well.
+
+The output of both these methods can be read directly by kmds and seer.
+
+kmds
+--------------
+Next, filter kmers and create a matrix representing population structure with kmds
+
+    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno -o filtered
+
+To spread this process out, run the following command on each dsm file
+
+    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno --no_mds --size 10000
+
+Then use
+
+    ./kmds --mds_concat subsampled_matrices.txt -o all_structure --threads 16
+
+seer
+--------------
+Type ./seer with no options to get brief usage, or for a full option listing
+
+    ./seer -h
+
+Basic usage is as follows
+
+    ./seer -k dsm_input.txt.gz --pheno metadata.pheno > significant_kmers.txt
+
+To use the kmds output, and increase execution speed
+
+    ./seer -k filtered.gz --pheno metadata.pheno --struct filtered.dsm --no_filtering --threads 4
+
+The same filtering options as in kmds are available, as well a filtering on the adjusted p-value
+
+Output columns are sequence of element, frequency in sample set,
+uncorrected p-value, corrected p-value, beta, standard error, comments on regression fit and
+optionally samples the sequence element appears in
+
+To use covariates add --covar\_file and --covar\_list. The format of the latter is the columns in the --covar\_file to use, comma separated. They are assumed to be categorical, unless a q is added. For example, to use columns 1, 2 and 5 where column 2 is quantitative, run
+
+    ./seer -k dsm_input.txt.gz -p metadata.pheno --covar_file covariates.txt --covar_list 1,2q,5
