@@ -1,0 +1,76 @@
+Troubleshooting
+=============
+
+General
+-------------
+**When I run the programs I get an error about a missing GLIBCXX**
+
+    seer: /usr/lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.17' not found (required by seer)
+    seer: /usr/lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.20' not found (required by seer)
+
+Make sure you've got the gcc libstdc++ v4.9 or higher available. The
+default on your OS may be a much lower version than this.
+
+If this isn't possible, use the static version under 'releases'
+
+**Analysis is slow**
+
+Most steps can be effectively parallelised in two ways. Increase the threading of the step with --threads, and/or split the input files and run each command independently on each input file.
+
+    split -n l/15 all_31mers 31mers
+
+will split the input file all_31mers into 15 pieces which can be analysed independently. Use 'cat' to combine the results.
+
+kmds
+-------------
+**This takes ages to run**
+
+First, split up your input files into say 16 pieces, then subsample each
+one in its own process using --no_mds and --size.
+
+Then list these output files in a text file, and input using
+--mds_concat. Using 16 threads this took about 30 hours and 53Gb on our test
+system of 3 000 samples, using 1% of the kmers.
+
+Choose the number of kmers to subsample carefully, lower and this will run
+faster and require less memory. A size of 1% of the number of kmers is
+appropriate, but as low as 0.1% should work.
+
+If this isn't possible, you can use [mash](http://mash.readthedocs.org/en/latest/tutorials.html#pairwise-comparisons-with-compound-sketch-files) to create the distance matrix from your assemblies, then run the final stage of kmds on this output.
+
+seer
+-------------
+**The p-values are slightly different from what I expect**
+
+For very small p-values (when W > 5) an upper bound is calculated rather
+than the exact p-value for robustness and computational speed. This
+bound is accurate to +/- W^(-2) %
+
+If you need the exact value, checkout the erfc branch which uses
+arbitrary precision floats and doesn't rely on this bound.
+
+**I get p-values of 0**
+
+p-value is too small to represent as a float (<10E-308). At this point
+it is a bit meaningless to assign a value, but essentially the data
+exactly fits the regression.
+
+Biologically, either the effect size is enormous, or more likely the
+phenotype is monophyletic.
+
+Check whether this is the case using a tool such as [phylocanvas](http://phylocanvas.org/).
+If your phenotype is monophyletic then you won't have good resolution on
+which sequence elements may be related to it.
+
+**I get the error message 'A matrix inversion failed!'**
+
+The mds structure is probably poorly scaled compared to the kmers. kmers
+presence and absence is coded as 1 and 0 respectively.
+
+kmds produced a rectangular matrix of mds values, where each row is
+a sample, and each column is a decreasing dimension. Each dimension is
+scaled to values in the range [-1,1].
+
+These matrices are stored in hdf5 format, so you can use these tools to
+inspect them, and if necessary rescale them. Most convenient is the
+R package [rhdf5](http://www.bioconductor.org/packages/release/bioc/html/rhdf5.html).
