@@ -1,5 +1,3 @@
-Installation
-==============
 First clone the repository
 
     git clone --recursive https://github.com/johnlees/seer    
