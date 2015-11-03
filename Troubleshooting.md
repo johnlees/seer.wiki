@@ -1,6 +1,3 @@
-Troubleshooting
-=============
-
 General
 -------------
 **When I run the programs I get an error about a missing GLIBCXX**
