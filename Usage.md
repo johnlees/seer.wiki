@@ -1,5 +1,3 @@
-Usage
-=============
 An example wrapper script is given as example_wrapper.py, in the top level directory. Main programs are installed into bin.
 
 Count your kmers
