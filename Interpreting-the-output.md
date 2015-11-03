@@ -1,5 +1,3 @@
-# Interpreting the output
-
 Run the post analysis program filter_seer or use awk
 
     ./filter_seer -k significant_kmers.txt --pos_beta --maf 0.05 --sort pval > seer.filtered.txt
