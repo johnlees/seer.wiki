@@ -10,7 +10,7 @@ default on your OS may be a much lower version than this.
 
 If this isn't possible, use the static version under 'releases'
 
-**When running with --struct I get the error message: 'Number of rows in MDS matrix does not match number of samples'
+**When running with --struct I get the error message: 'Number of rows in MDS matrix does not match number of samples'**
 
 Make sure that ARMA_USE_HDF5 is uncommented in *include/armadillo_bits/config.hpp* and run kmds again.
 
