@@ -44,6 +44,8 @@ Download and unpack. Change into directory and type
     make
     make install
 
+Enable hdf5 support by uncommenting ARMA_USE_HDF5 in the file *include/armadillo_bits/config.hpp*
+
 **boost**
 
 Best installed with your distribution's package manager, and you should use the c++11 version if possible.
