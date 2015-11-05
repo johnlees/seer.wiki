@@ -40,7 +40,7 @@ Download and unpack to a folder gzstream in the root of the repository. Change i
 
 Download and unpack. Change into directory and type
 
-    cmake .
+    cmake -DARMA_USE_HDF5 .
     make
     make install
 
