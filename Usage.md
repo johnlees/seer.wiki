@@ -2,7 +2,7 @@ An example wrapper script is given as example_wrapper.py, in the top level direc
 
 Count your kmers
 --------------
-First you'll need to count the kmers which are present in your samples, which is best done from fasta files of assembled reads. If possible, we recommend the use of [distributed string mining](https://github.com/HIITMetagenomics/dsm-framework) as this is memory efficient and selects kmer size based on entropy, rather than being a fixed arbitrary word length.
+First you'll need to count the kmers which are present in your samples, which is best done from fasta files of assembled reads. If possible, we recommend the use of [distributed string mining](https://github.com/HIITMetagenomics/dsm-framework) (dsm) as this is memory efficient and selects kmer size based on entropy, rather than being a fixed arbitrary word length. If you do not have a cluster suitable for dsm, then you should try the single core version [fsm-lite](https://github.com/nvalimak/fsm-lite).
 
 If this is not possible, use [dsk](http://minia.genouest.org/dsk/) to count your kmers, followed by the combineKmers program we provide:
 
