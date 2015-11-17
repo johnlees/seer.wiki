@@ -20,11 +20,11 @@ kmds
 --------------
 Next, filter kmers and create a matrix representing population structure with kmds
 
-    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno -o filtered
+    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno --chisq 1 -o filtered
 
 To spread this process out, run the following command on each dsm file
 
-    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno --no_mds --size 10000
+    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno --chisq 1 --no_mds --size 10000
 
 Then use
 
@@ -40,9 +40,9 @@ Basic usage is as follows
 
     ./seer -k dsm_input.txt.gz --pheno metadata.pheno > significant_kmers.txt
 
-To use the kmds output, and increase execution speed
+To use the kmds output, increase execution speed and give the most complete output
 
-    ./seer -k filtered.gz --pheno metadata.pheno --struct filtered.dsm --no_filtering --threads 4
+    ./seer -k filtered.gz --pheno metadata.pheno --struct filtered.dsm --no_filtering --threads 4 --print_samples
 
 The same filtering options as in kmds are available, as well a filtering on the adjusted p-value
 
