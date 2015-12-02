@@ -59,7 +59,7 @@ The following one-liner will do this
 
     paste <(samtools view NGAS322.sam | cut -f 4) <(cut -f 4 seer.filtered.txt | sed '1d') | awk 'i=-log($2)/log(10) {print "26\t.\t" $1 "\t" i "\t0"}' | sort -k3,3 -g | awk '$3!= 0 {print $0}' > jscandy.plot
 
-Change 'all_hits.sam' and 'seer.filtered.txt' to the correct files in your case. You'll then be able to drag and drop jscandy.plot, the reference .gff and other data to see a Manhattan plot against the genome.
+Change 'NGAS322.sam' and 'seer.filtered.txt' to the correct files in your case. You'll then be able to drag and drop jscandy.plot, the reference .gff and other data to see a Manhattan plot against the genome.
 
 ## Fine mapping ##
 
