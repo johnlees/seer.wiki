@@ -22,3 +22,52 @@ If you have [bedops](http://bedops.readthedocs.org/en/latest/index.html) and [be
     gff2bed < reference.gff > reference.bed
     bedtools intersect -a seer.k31.blat.bed -b reference.bed -wb
     bedtools intersect -a reference.bed -b seer.k31.blat.bed -c | sort -n -r -t $'\t' -k11,11
+
+
+## Visualisation in [JScandy](http://jameshadfield.github.io/JScandy/) ##
+
+A very nice way of looking at the output is to use [JScandy](http://jameshadfield.github.io/JScandy/) -- particularly in combination with other representations of your data such as a phylogeny, metadata and combination blocks. Until I write a full wrapper script for this, you can convert the output into the required .plot format using the following steps.
+
+### Find a close reference ###
+
+Use [NCBI blastn](http://blast.ncbi.nlm.nih.gov/Blast.cgi) or similar on some of your top hits to find an annotated reference which contains the significant elements. You'll need to get the reference in gff format, whereas if looking in NCBI you'll probably get a genbank and a fasta file. These can be converted using [seqret](http://emboss.sourceforge.net/apps/release/6.6/emboss/apps/seqret.html):
+
+    seqret -sequence s_pyogenes_HKU488.fasta -feature -fformat gb -fopenfile s_pyogenes_HKU488.gb -osformat gff -auto
+
+### Map your kmers to the reference ###
+
+Use the provided script to convert your **filtered** significant kmers into fastq format
+
+    scripts/hits_to_fastq.pl -k result.txt -b 10e-8 > result.fastq
+
+There are plenty of mappers you can use to find the position of the kmers:
+
+* For partial matches blast or [blat](http://www.kentinformatics.com/products.html) work well
+* For exact matches [bwa fastmap](https://github.com/lh3/bwa/blob/master/fastmap.c) is best
+* In general I find [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) leads to the most useful interpretation
+
+Example bowtie2 settings which have achieved good sensitivity
+
+    bowtie2-build S_pyogenes_NGAS322.fa S_pyogenes_NGAS322
+    bowtie2 -q -U result.fastq --ignore-quals -D 24 -R 3 -N 0 -L 7 -i S,1,0.50 -x S_pyogenes_NGAS322 -S NGAS322.sam
+
+Which will create NGAS322.sam
+
+### Convert to a .plot file ###
+
+The following one-liner will do this
+
+    paste <(samtools view NGAS322.sam | cut -f 4) <(cut -f 4 seer.filtered.txt | sed '1d') | awk 'i=-log($2)/log(10) {print "26\t.\t" $1 "\t" i "\t0"}' | sort -k3,3 -g | awk '$3!= 0 {print $0}' > jscandy.plot
+
+Change 'all_hits.sam' and 'seer.filtered.txt' to the correct files in your case. You'll then be able to drag and drop jscandy.plot, the reference .gff and other data to see a Manhattan plot against the genome.
+
+## Fine mapping ##
+
+If you have a lot of samples, you can try and fine-map the causal variant. Call SNPs from your mapping (the JScandy section describes how to obtain this) with [samtools](http://www.htslib.org/)
+
+    samtools sort -O sam -T tmp NGAS322.sam  | samtools view -h -F 0x4 -b - > NGAS322.bam
+    samtools mpileup -Q 0 -ugf S_pyogenes_NGAS322.fa NGAS322.bam | bcftools call -P 0 -vmO z > NGAS322.vcf.gz
+
+Filter your SNPs. QUAL > 100 is a good start. You can annotate them with [SnpEff](http://snpeff.sourceforge.net/), and predict protein function with [SIFT](http://sift.jcvi.org).
+
+    java -Xmx200m -jar snpEff.jar -c snpEff.config -v S_pyogenes_NGAS322 NGAS322.vcf.gz > NGAS322.vcf
