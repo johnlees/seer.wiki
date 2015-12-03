@@ -1,4 +1,4 @@
-An example wrapper script is given as example_wrapper.py, in the top level directory. Main programs are installed into bin.
+An example wrapper script is given as example_wrapper.py, in the top level directory. Main programs are installed into bin. It is best to run the first two steps (kmer counting, kmds) on all the samples you have, then seer on the subset for which you have a phenotype.
 
 Count your kmers
 --------------
@@ -28,7 +28,7 @@ To spread this process out, run the following command on each dsm file
 
 Then use
 
-    ./kmds --mds_concat subsampled_matrices.txt -o all_structure --threads 16
+    ./kmds --pheno metadata.pheno --mds_concat subsampled_matrices.txt -o all_structure --threads 16
 
 seer
 --------------
