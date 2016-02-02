@@ -3,9 +3,11 @@
 Sequence element enrichment analysis.
 Find sequence elements (words/kmers) that are enriched in samples with a given phenotype, which may be binary or continuous.
 
-Publication in preparation, if used in research please cite:
+Publication under review, if used in research please cite the pre-print:
 
-Sequence element enrichment (SEER) analysis to determine the genetic basis of bacterial phenotypes https://github.com/johnlees/seer
+Sequence element enrichment analysis to determine the genetic basis of bacterial phenotypes  
+John A Lees, Minna Vehkala, Niko Välimäki, Simon R Harris, Claire Chewapreecha, Nicholas J Croucher, Pekka Marttinen, Antti Honkela, Julian Parkhill, Stephen D Bentley, Jukka Corander  
+bioRxiv doi: http://dx.doi.org/10.1101/038463
 
 Publications seer has been used in:
 
