@@ -5,3 +5,4 @@ The output includes a comment field. Possible values and their meanings:
 * **firth-fail**: Firth regression failed - the adjusted p-value is therefore meaningless
 * **large-se**: the standard error of the slope was greater than 3, suggesting separable or nearly separable data which does not model well with logistic regression. Firth regression was used instead, but may be a conservative estimate of the adjusted p-value
 * **zero-entries**: the contingency table has at least one entry which is zero, indicating problems with regression are likely to occur. The adjusted p-value may be unreliable.
+* **inv-fail**: the matrix inversion failed, including the pseudo-inverse, as the orthogonal decomposition by lapack wasn't possible. p-value will be set to 0, and should be investigated further. This should be very rare, if not something is wrong
