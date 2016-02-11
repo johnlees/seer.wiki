@@ -2,28 +2,6 @@ Run the post analysis program filter_seer or use awk
 
     ./filter_seer -k significant_kmers.txt --pos_beta --maf 0.05 --sort pval > seer.filtered.txt
 
-Run map_back to find the position of significant kmers, in the assemblies they are from
-
-    ./map_back -k seer.filtered.k31.txt -r references.txt --threads 4
-
-Run blat or blast on the significant kmers
-
-    cut -f 1 seer.filtered.k31.txt | awk '{print ">"NR"\n"$1}' > seer.sorted.k31.fa
-    blat -noHead -stepSize=2 -minScore=15 reference.fa seer.sorted.k31.fa seer.k31.blat.psl
-    blast -task blastn-short -subject reference.fa -query seer.sorted.k31.fa -outfmt 6 seer.k31.blast.txt
-
-Reduce this to the top hits
-
-    ./scripts/blast_top_hits.pl --input seer.k31.blat.psl --mode blat --full_query > top_hits.txt
-
-If you have [bedops](http://bedops.readthedocs.org/en/latest/index.html) and [bedtools](http://bedtools.readthedocs.org/en/latest/) you can annotate the position of these hits, for example
-
-    psl2bed < seer.k31.blat.psl > seer.k31.blat.bed
-    gff2bed < reference.gff > reference.bed
-    bedtools intersect -a seer.k31.blat.bed -b reference.bed -wb
-    bedtools intersect -a reference.bed -b seer.k31.blat.bed -c | sort -n -r -t $'\t' -k11,11
-
-
 ## Visualisation in [JScandy](http://jameshadfield.github.io/JScandy/) ##
 
 A very nice way of looking at the output is to use [JScandy](http://jameshadfield.github.io/JScandy/) -- particularly in combination with other representations of your data such as a phylogeny, metadata and combination blocks. Until I write a full wrapper script for this, you can convert the output into the required .plot format using the following steps.
@@ -55,11 +33,34 @@ Which will create NGAS322.sam
 
 ### Convert to a .plot file ###
 
-The following one-liner will do this
+The script mapping_to_phandango.pl will do this
 
-    paste <(samtools view NGAS322.sam | cut -f 4) <(cut -f 4 seer.filtered.txt | sed '1d') | awk 'i=-log($2)/log(10) {print "26\t.\t" $1 "\t" i "\t0"}' | sort -k3,3 -g | awk '$3!= 0 {print $0}' > jscandy.plot
+    scripts/mapping_to_phandango.pl -s NGAS322.sam -k seer.filtered.txt -m 20 > phandango.plot
 
-Change 'NGAS322.sam' and 'seer.filtered.txt' to the correct files in your case. You'll then be able to drag and drop jscandy.plot, the reference .gff and other data to see a Manhattan plot against the genome.
+Change 'NGAS322.sam' and 'seer.filtered.txt' to the correct files in your case. You'll then be able to drag and drop phandango.plot, the reference .gff and other data to see a Manhattan plot against the genome.
+
+## Mapping back to assemblies ##
+
+Run map_back to find the position of significant kmers, in the assemblies they are from
+
+    ./map_back -k seer.filtered.k31.txt -r references.txt --threads 4
+
+Run blat or blast on the significant kmers
+
+    cut -f 1 seer.filtered.k31.txt | awk '{print ">"NR"\n"$1}' > seer.sorted.k31.fa
+    blat -noHead -stepSize=2 -minScore=15 reference.fa seer.sorted.k31.fa seer.k31.blat.psl
+    blast -task blastn-short -subject reference.fa -query seer.sorted.k31.fa -outfmt 6 seer.k31.blast.txt
+
+Reduce this to the top hits
+
+    ./scripts/blast_top_hits.pl --input seer.k31.blat.psl --mode blat --full_query > top_hits.txt
+
+If you have [bedops](http://bedops.readthedocs.org/en/latest/index.html) and [bedtools](http://bedtools.readthedocs.org/en/latest/) you can annotate the position of these hits, for example
+
+    psl2bed < seer.k31.blat.psl > seer.k31.blat.bed
+    gff2bed < reference.gff > reference.bed
+    bedtools intersect -a seer.k31.blat.bed -b reference.bed -wb
+    bedtools intersect -a reference.bed -b seer.k31.blat.bed -c | sort -n -r -t $'\t' -k11,11
 
 ## Fine mapping ##
 
