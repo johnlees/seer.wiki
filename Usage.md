@@ -1,5 +1,7 @@
 An example wrapper script is given as example_wrapper.py, in the top level directory. Main programs are installed into bin. It is best to run the first two steps (kmer counting, kmds) on all the samples you have, then seer on the subset for which you have a phenotype.
 
+See the test directory for example files.
+
 Count your kmers
 --------------
 First you'll need to count the kmers which are present in your samples, which is best done from fasta files of assembled reads. If possible, we recommend the use of [distributed string mining](https://github.com/HIITMetagenomics/dsm-framework) (dsm) as this is memory efficient and selects kmer size based on entropy, rather than being a fixed arbitrary word length. If you do not have a cluster suitable for dsm, then you should try the single core version [fsm-lite](https://github.com/nvalimak/fsm-lite).
@@ -39,6 +41,8 @@ Type ./seer with no options to get brief usage, or for a full option listing
 Basic usage is as follows
 
     ./seer -k dsm_input.txt.gz --pheno metadata.pheno > significant_kmers.txt
+
+The .pheno file format is tab separated, two columns with sample name, one with phenotype. Phenotypes of only 0 or 1 will be treated as binary, any other value and the phenotype will be treated as quantitative.
 
 To use the kmds output, increase execution speed and give the most complete output
 
