@@ -42,7 +42,7 @@ Basic usage is as follows
 
     ./seer -k dsm_input.txt.gz --pheno metadata.pheno > significant_kmers.txt
 
-The .pheno file format is tab separated, two columns with sample name, one with phenotype. Phenotypes of only 0 or 1 will be treated as binary, any other value and the phenotype will be treated as quantitative.
+The .pheno file format is tab separated, two columns with sample name, one with phenotype. Phenotypes of only 0 or 1 will be treated as binary, any other value and the phenotype will be treated as quantitative. Therefore for missing phenotype values the sample should simply be excluded from this file.
 
 To use the kmds output, increase execution speed and give the most complete output
 
