@@ -39,6 +39,14 @@ appropriate, but as low as 0.1% should work.
 
 If this isn't possible, you can use [mash](http://mash.readthedocs.org/en/latest/tutorials.html#pairwise-comparisons-with-compound-sketch-files) to create the distance matrix from your assemblies, then run the final stage of kmds on this output.
 
+**I get error messages related to 'Intel MKL ERROR'**
+
+For example:
+    Intel MKL ERROR: Parameter 10 was inccorect on entry to DGEMM 
+    Intel MKL ERROR: Parameter 2 was incorrect on entry to DSYEVD.
+
+The .pheno file does not contain all of the assemblies counted in the first step. Add any missing ones with a phenotype of 0 for this step.
+
 seer
 -------------
 **The p-values are slightly different from what I expect**
@@ -75,3 +83,10 @@ scaled to values in the range [-1,1].
 These matrices are stored in hdf5 format, so you can use these tools to
 inspect them, and if necessary rescale them. Most convenient is the
 R package [rhdf5](http://www.bioconductor.org/packages/release/bioc/html/rhdf5.html).
+
+**I get error messages related to DLASCLS (or other LAPACK functions)**
+
+For example:
+    Parameter 4 to routine DLASCLS was incorrect
+
+The .pheno file is probably malformed -- ensure the first and second columns are identical. See the test/ directory for an example
