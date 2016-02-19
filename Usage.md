@@ -57,3 +57,10 @@ optionally samples the sequence element appears in
 To use covariates add --covar\_file and --covar\_list. The format of the latter is the columns in the --covar\_file to use, comma separated. They are assumed to be categorical, unless a q is added. The covar_file should be tab separated, with the first column containing sample name. For example, to use columns 2, 3 and 5 where column 2 is quantitative, run
 
     ./seer -k dsm_input.txt.gz -p metadata.pheno --covar_file covariates.txt --covar_list 2q,3,5
+
+Pipeline summary
+--------------
+1. Count kmers using one of three programs, the choice of which depends on the size of your dataset and your available resources.
+2. Run kmds once, for most datasets with no filtering. This will produce .dsm files which are a subsample of all the kmers.
+3. Run kmds once supplying a list of these .dsm files. This will calculate a distance matrix, and project it into three dimensions (or as specified by --pc).
+4. Use this projection for running seer, which filters kmers and calculates the association statistics of those passing.
