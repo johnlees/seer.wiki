@@ -2,9 +2,9 @@ Run the post analysis program filter_seer or use awk
 
     ./filter_seer -k significant_kmers.txt --pos_beta --maf 0.05 --sort pval > seer.filtered.txt
 
-## Visualisation in [JScandy](http://jameshadfield.github.io/JScandy/) ##
+## Visualisation in [phandango](http://jameshadfield.github.io/phandango) ##
 
-A very nice way of looking at the output is to use [JScandy](http://jameshadfield.github.io/JScandy/) -- particularly in combination with other representations of your data such as a phylogeny, metadata and combination blocks. Until I write a full wrapper script for this, you can convert the output into the required .plot format using the following steps.
+A very nice way of looking at the output is to use [phandango](http://jameshadfield.github.io/phandango) -- particularly in combination with other representations of your data such as a phylogeny, metadata and combination blocks.
 
 ### Find a close reference ###
 
