@@ -22,11 +22,11 @@ kmds
 --------------
 Next, filter kmers and create a matrix representing population structure with kmds
 
-    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno --chisq 1 -o filtered
+    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno -o filtered
 
 To spread this process out, run the following command on each dsm file
 
-    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno --chisq 1 --no_mds --size 10000
+    ./kmds -k dsm_input.txt.gz --pheno metadata.pheno --no_mds --size 10000
 
 Then use
 
@@ -46,12 +46,12 @@ The .pheno file format is tab separated, two columns with sample name, one with 
 
 To use the kmds output, increase execution speed and give the most complete output
 
-    ./seer -k filtered.gz --pheno metadata.pheno --struct filtered.dsm --no_filtering --threads 4 --print_samples
+    ./seer -k filtered.gz --pheno metadata.pheno --struct filtered.dsm --threads 4 --print_samples
 
-The same filtering options as in kmds are available, as well a filtering on the adjusted p-value
+The same filtering options as in kmds are available, as well a filtering on the p-values
 
 Output columns are sequence of element, frequency in sample set,
-uncorrected p-value, corrected p-value, beta, standard error, comments on regression fit and
+uncorrected p-value, corrected p-value, beta, standard error, p-values with covariates, comments on regression fit and
 optionally samples the sequence element appears in
 
 To use covariates add --covar\_file and --covar\_list. The format of the latter is the columns in the --covar\_file to use, comma separated. They are assumed to be categorical, unless a q is added. The covar_file should be tab separated, with the first column containing sample name. For example, to use columns 2, 3 and 5 where column 2 is quantitative, run
