@@ -42,7 +42,7 @@ If using dsk, we've found using kmers between 21 and 41 seems to work well.
 
 kmds
 --------------
-Next, you'll create a matrix representing population structure. This is done in two steps using kmds. First split your k-mer files into pieces and gzip them to facilitate parallelisation
+Next, you'll create a matrix representing population structure. This is done in two steps using kmds. If you haven't run dsm, first split your k-mer files into pieces and gzip them to facilitate parallelisation
 
     split -d -n l/16 fsm_kmers.txt fsm_out
     rm fsm_out
