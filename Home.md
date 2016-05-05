@@ -1,6 +1,9 @@
 # seer
 
 Sequence element enrichment analysis.
+
+[[https://github.com/johnlees/seer/blob/master/seer-logo.png|alt=logo]]
+
 Find sequence elements (words/kmers) that are enriched in samples with a given phenotype, which may be binary or continuous.
 
 See the [usage](https://github.com/johnlees/seer/wiki/Usage) and [interpretation](https://github.com/johnlees/seer/wiki/Interpreting-the-output) pages.
