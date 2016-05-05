@@ -2,6 +2,13 @@ An example wrapper script is given as example_wrapper.py, in the top level direc
 
 See the test directory for example files.
 
+1. <a href="#pipeline">Pipeline summary</a>
+1. <a href="#pheno">Phenotype file</a>
+1. <a href="#count">Counting k-mers</a>
+1. <a href="#kmds">kmds</a>
+1. <a href="#seer">seer</a>
+
+<a name="pipeline" />
 Pipeline summary
 --------------
 1. Count kmers using one of three programs, the choice of which depends on the size of your dataset and your available resources.
@@ -9,6 +16,7 @@ Pipeline summary
 3. Run kmds a second time using the first step's output as a list of these .dsm files. This will calculate a distance matrix, and project it into three dimensions (or as specified by --pc).
 4. Use this projection for running seer, which filters kmers and calculates the association statistics of those passing.
 
+<a name="pheno" />
 Pheno file
 --------------
 This is equivalent to a [plink](https://www.cog-genomics.org/plink2/input#pheno) .pheno file. There are three columns, tab separated with no header row. The first two, FID and IID, are identical and are the sample names used in dsm/fsm-lite/dsk. 
@@ -17,6 +25,7 @@ The third field is the phenotype. Entirely 0/1 will be interpreted as binary cas
 
 Samples with a missing phenotype should be excluded.
 
+<a name="count" />
 Count your k-mers
 --------------
 First you'll need to count the k-mers which are present in your samples, which is best done from fasta files of assembled reads. Three methods can be used, the output of which can be directly read by kmds and seer.
@@ -40,6 +49,7 @@ The final step is fairly memory intensive. Taking the union of 21mers in 3000 sa
 
 If using dsk, we've found using kmers between 21 and 41 seems to work well.
 
+<a name="kmds" />
 kmds
 --------------
 Next, you'll create a matrix representing population structure. This is done in two steps using kmds. If you haven't run dsm, first split your k-mer files into pieces and gzip them to facilitate parallelisation
@@ -57,6 +67,7 @@ To run the projection, use the subsampled .dsm output files from this first kmds
     ls *.dsm > subsampled_matrices.txt
     kmds -p metadata.pheno --mds_concat subsampled_matrices.txt -o all_structure --threads 16 --write_distances
 
+<a name="seer" />
 seer
 --------------
 Type 'seer' with no options to get brief usage, or for a full option listing
