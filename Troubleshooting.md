@@ -49,6 +49,15 @@ The .pheno file does not contain all of the assemblies counted in the first step
 
 seer
 -------------
+**There is nothing in the output**
+First turn off the p-value filtering with
+
+    --pval 1 --chisq 1
+
+to check whether the program is running correctly, but no k-mers are passing the significance thresholds.
+
+If this doesn't yield answers, make sure the --struct option is correct. Check the distance_matrix.csv to ensure the distances entries are non-zero, and do the same to the created structure file using h5dump.
+
 **The p-values are slightly different from what I expect**
 
 For very small p-values (when W > 5) an upper bound is calculated rather
