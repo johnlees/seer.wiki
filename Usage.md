@@ -60,7 +60,9 @@ Next, you'll create a matrix representing population structure. This is done in 
 
 Run kmds once on all these files to subsample k-mers for use in projection. A larger size will give a more accurate projection, but slower runtime of the second step. Between 0.1-1% of the total number has worked for us.
 
-    kmds -k fsm_out{1-16}.gz --pheno metadata.pheno --no_filtering --no_mds --size 10000
+    kmds -k fsm_out{1..16}.gz --pheno metadata.pheno --no_filtering --no_mds --size 10000
+
+In this command {1..16} means run this command 16 times, for each of the files from the above step. You can do this in bash with a [for loop](http://www.cyberciti.biz/faq/bash-for-loop/), or if you have multiple cores with [GNU parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html).
 
 To run the projection, use the subsampled .dsm output files from this first kmds step
 
@@ -76,7 +78,9 @@ Type 'seer' with no options to get brief usage, or for a full option listing
 
 Example usage is as follows
 
-    seer -k fsm_out{1-16}.gz --pheno metadata.pheno --struct all_structure --threads 4 --print_samples > significant_kmers.txt
+    seer -k fsm_out{1..16}.gz --pheno metadata.pheno --struct all_structure --threads 4 --print_samples > significant_kmers.txt
+
+See <a href="#kmds">above</a> for how to correctly run the {1..16} commands.
 
 Various filtering options are available. Note the the default is a MAF of >1%, unadjusted p-value of < 10e-5 and adjusted p-value of < 10e-8.
 
