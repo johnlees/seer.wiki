@@ -31,6 +31,8 @@ Example bowtie2 settings which have achieved good sensitivity
 
 Which will create NGAS322.sam
 
+If you have a lot of secondary mappings, you may wish to report them by adding the -a or -k <int> option to bowtie2
+
 ### Convert to a .plot file ###
 
 The script mapping_to_phandango.pl will do this
