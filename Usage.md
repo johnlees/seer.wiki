@@ -69,6 +69,8 @@ To run the projection, use the subsampled .dsm output files from this first kmds
     ls *.dsm > subsampled_matrices.txt
     kmds -p metadata.pheno --mds_concat subsampled_matrices.txt -o all_structure --threads 16 --write_distances
 
+See the [troubleshooting](https://github.com/johnlees/seer/wiki/Troubleshooting#kmds) section if this stage causes problems
+
 <a name="seer" />
 seer
 --------------
