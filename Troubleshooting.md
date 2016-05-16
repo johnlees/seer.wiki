@@ -99,3 +99,14 @@ For example:
     Parameter 4 to routine DLASCLS was incorrect
 
 The .pheno file is probably malformed -- ensure the first and second columns are identical. See the test/ directory for an example
+
+You may also get this error message due to compile problems on static versions of the software, depending on the platform (see [issue #30](https://github.com/johnlees/seer/issues/30)). In this case use the workaround script R_mds.pl
+
+    scripts/R_mds.pl -d all_structure.distances.csv -p metadata.pheno -o all_structture --pc 3 -R /software/R-3.2.2/bin/R
+
+This requires R, and [rhdf5](http://bioconductor.org/packages/release/bioc/html/rhdf5.html) to be installed. To install the latter, run the following commands in R:
+
+    source("https://bioconductor.org/biocLite.R")
+    biocLite("rhdf5")
+
+You will only need to do this once
