@@ -8,6 +8,8 @@ See the test directory for example files.
 1. <a href="#kmds">kmds</a>
 1. <a href="#seer">seer</a>
 
+Once complete, see the page for [interpreting the output](https://github.com/johnlees/seer/wiki/Interpreting-the-output).
+
 <a name="pipeline" />
 Pipeline summary
 --------------
