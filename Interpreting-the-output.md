@@ -1,7 +1,18 @@
-Run the post analysis program filter_seer or use awk
+Once you have [run seer](https://github.com/johnlees/seer/wiki/Usage) you'll have a list of k-mers, with various association information attached, to which you will want to assign a biological interpretation.
+
+1. <a href="#filter">Filter k-mers</a>
+1. <a href="#manhattan">Manhattan plots</a>
+1. <a href="#assemblies">Mapping to assemblies</a>
+1. <a href="#fine">Fine mapping</a>
+
+<a name="filter" />
+## Filter significant k-mers
+
+Before any further, run the post analysis program filter_seer or use awk. Example filtering parameters would be
 
     ./filter_seer -k significant_kmers.txt --pos_beta --maf 0.05 --sort pval > seer.filtered.txt
 
+<a name="manhattan" />
 ## Visualisation in [phandango](http://jameshadfield.github.io/phandango) ##
 
 A very nice way of looking at the output is to use [phandango](http://jameshadfield.github.io/phandango) -- particularly in combination with other representations of your data such as a phylogeny, metadata and combination blocks.
@@ -41,6 +52,7 @@ The script mapping_to_phandango.pl will do this
 
 Change 'NGAS322.sam' and 'seer.filtered.txt' to the correct files in your case. You'll then be able to drag and drop phandango.plot, the reference .gff and other data to see a Manhattan plot against the genome.
 
+<a name="assemblies" />
 ## Mapping back to assemblies ##
 
 Run map_back to find the position of significant kmers, in the assemblies they are from
@@ -64,6 +76,7 @@ If you have [bedops](http://bedops.readthedocs.org/en/latest/index.html) and [be
     bedtools intersect -a seer.k31.blat.bed -b reference.bed -wb
     bedtools intersect -a reference.bed -b seer.k31.blat.bed -c | sort -n -r -t $'\t' -k11,11
 
+<a name="fine" />
 ## Fine mapping ##
 
 If you have a lot of samples, you can try and fine-map the causal variant. Call SNPs from your mapping (the JScandy section describes how to obtain this) with [samtools](http://www.htslib.org/)
