@@ -23,7 +23,7 @@ Pheno file
 --------------
 This is equivalent to a [plink](https://www.cog-genomics.org/plink2/input#pheno) .pheno file. There are three columns, tab separated with no header row. The first two, FID and IID, are identical and are the sample names used in dsm/fsm-lite/dsk. 
 
-The third field is the phenotype. Entirely 0/1 will be interpreted as binary case/control, anything else as quantitative.
+The third field is the phenotype. Entirely 0/1 will be interpreted as binary control/case, anything else as quantitative.
 
 Samples with a missing phenotype should be excluded.
 
