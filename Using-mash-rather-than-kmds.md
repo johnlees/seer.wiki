@@ -1,6 +1,6 @@
 # Using mash rather than kmds
 
-In some cases kmds may be difficult to run/install. If you are in this situation I'd recommend using [mash](http://mash.readthedocs.io/) to generate the distance matrix -- this is fast an efficient and can be fed into the R_mds.pl script.
+In some cases kmds may be difficult to run/install. If you are in this situation I'd recommend using [mash](http://mash.readthedocs.io/) to generate the distance matrix -- this is fast and efficient, and can be fed directly into the R_mds.pl script.
 
 The following code will do this
 
