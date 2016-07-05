@@ -8,7 +8,7 @@ Once you have [run seer](https://github.com/johnlees/seer/wiki/Usage) you'll hav
 <a name="filter" />
 ## Filter significant k-mers
 
-Before any further, run the post analysis program filter_seer or use awk. Example filtering parameters would be
+Before going any further, run the post analysis program filter_seer or use awk. Example filtering parameters would be
 
     ./filter_seer -k significant_kmers.txt --pos_beta --maf 0.05 --sort pval > seer.filtered.txt
 
