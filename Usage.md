@@ -57,7 +57,7 @@ kmds
 Next, you'll create a matrix representing population structure. This is done in two steps using kmds. If you haven't run dsm, first split your k-mer files into pieces and gzip them to facilitate parallelisation
 
     split -d -n l/16 fsm_kmers.txt fsm_out
-    rm fsm_out
+    rm fsm_kmers.txt
     gzip fsm_out*
 
 Run kmds once on all these files to subsample k-mers for use in projection. A larger size will give a more accurate projection, but slower runtime of the second step. Between 0.1-1% of the total number has worked for us.
