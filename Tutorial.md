@@ -1,4 +1,5 @@
 Here I show how to apply seer to 603 pneumococcal genomes isolated from the nasopharynx of US (MA) children. 224 were resistant or intermediately resistant to penicillin.
+
 Croucher et. al. Nat Gen 6(45) 656--663 [doi: 10.1038/ng.2625](http://dx.doi.org/10.1038/ng.2625)
 
 We start with genomes assembled by velvet (in assemblies) and the list of which were resistant and susceptible to penicillin (penicillin.pheno)
