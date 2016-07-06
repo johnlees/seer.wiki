@@ -6,7 +6,7 @@ Sequence element enrichment analysis.
 
 Find sequence elements (words/kmers) that are enriched in samples with a given phenotype, which may be binary or continuous.
 
-See the [usage](https://github.com/johnlees/seer/wiki/Usage) and [interpretation](https://github.com/johnlees/seer/wiki/Interpreting-the-output) pages.
+See the [usage](https://github.com/johnlees/seer/wiki/Usage) and [interpretation](https://github.com/johnlees/seer/wiki/Interpreting-the-output) pages. There is also a [tutorial](https://github.com/johnlees/seer/wiki/Tutorial).
 
 Publication under review, if used in research please cite the pre-print:
 
