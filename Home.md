@@ -8,11 +8,11 @@ Find sequence elements (words/kmers) that are enriched in samples with a given p
 
 See the [usage](https://github.com/johnlees/seer/wiki/Usage) and [interpretation](https://github.com/johnlees/seer/wiki/Interpreting-the-output) pages. There is also a [tutorial](https://github.com/johnlees/seer/wiki/Tutorial).
 
-Publication under review, if used in research please cite the pre-print:
+Published in Nature Communications:
 
 Sequence element enrichment analysis to determine the genetic basis of bacterial phenotypes  
-John A Lees, Minna Vehkala, Niko Välimäki, Simon R Harris, Claire Chewapreecha, Nicholas J Croucher, Pekka Marttinen, Antti Honkela, Julian Parkhill, Stephen D Bentley, Jukka Corander  
-bioRxiv doi: http://dx.doi.org/10.1101/038463
+John A Lees, Minna Vehkala, Niko Välimäki, Simon R Harris, Claire Chewapreecha, Nicholas J Croucher, Pekka Marttinen, Mark R. Davies, Andrew C. Steer, Steven Y. C. Tong, Antti Honkela, Julian Parkhill, Stephen D Bentley, Jukka Corander  
+http://www.nature.com/articles/ncomms12797
 
 Publications seer has been used in:
 
