@@ -55,7 +55,7 @@ If using dsk, we've found using kmers between 21 and 41 seems to work well.
 kmds
 --------------
 **Update**
-It may be easier and faster to use [mash](mash.readthedocs.org) to perform this step. See [this page](https://github.com/johnlees/seer/wiki/Using-mash-rather-than-kmds) for details.
+It may be easier and faster to use [mash](http://mash.readthedocs.org) to perform this step. See [this page](https://github.com/johnlees/seer/wiki/Using-mash-rather-than-kmds) for details.
 
 Next, you'll create a matrix representing population structure. This is done in two steps using kmds. If you haven't run dsm, first split your k-mer files into pieces and gzip them to facilitate parallelisation
 
