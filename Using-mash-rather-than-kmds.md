@@ -12,7 +12,7 @@ The following code will do this
     mash sketch -o reference <assemblies.fa>
     mash dist reference.msh reference.msh > mash_distances.txt
     perl scripts/mash2matrix.pl mash_distances.txt > all_distances.csv
-    perl scripts/R_mds.pl -d all_distances.csv -p phenotypes.txt -o projection
+    perl scripts/R_mds.pl -d all_distances.csv -p phenotypes.txt -o all_structure
 
 You'll also get a scree plot output (scree_plot.pdf) which can help you choose the number of dimensions to retain in your dataset.
 
