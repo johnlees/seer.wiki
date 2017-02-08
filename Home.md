@@ -16,4 +16,5 @@ http://www.nature.com/articles/ncomms12797
 
 Publications seer has been used in:
 
-1. Weinert L a., Chaudhuri RR, Wang J, Peters SE, Corander J, Jombart T, et al. Genomic signatures of human and animal disease in the zoonotic pathogen Streptococcus suis. Nat Commun. 2015; **6**: 6740. doi:[10.1038/ncomms7740](http://dx.doi.org/10.1038/ncomms7740)
+1. Weinert L a., Chaudhuri RR, Wang J, Peters SE, Corander J, Jombart T, et al. Genomic signatures of human and animal disease in the zoonotic pathogen _Streptococcus suis_. Nat Commun. 2015; **6**: 6740. doi:[10.1038/ncomms7740](http://dx.doi.org/10.1038/ncomms7740)
+2. Chewapreecha C., Holden M. T. G., Vehkala M., Välimäki N., Yang Z., Harris S. R., et al. Global and regional dissemination and evolution of _Burkholderia pseudomallei_. Nat Micro 2017; **2**: 16263. doi: [10.1038/nmicrobiol.2016.263](http://dx.doi.org/10.1038/nmicrobiol.2016.263)
