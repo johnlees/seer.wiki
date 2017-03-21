@@ -10,26 +10,28 @@ See the test directory for example files.
 
 Once complete, see the page for [interpreting the output](https://github.com/johnlees/seer/wiki/Interpreting-the-output).
 
+## Pipeline summary
+
 <a name="pipeline" />
-Pipeline summary
---------------
 1. Count kmers using one of three programs, the choice of which depends on the size of your dataset and your available resources.
 2. Run kmds once, for most datasets with no filtering. This will produce .dsm files which are a subsample of all the kmers.
 3. Run kmds a second time using the first step's output as a list of these .dsm files. This will calculate a distance matrix, and project it into three dimensions (or as specified by --pc).
 4. Use this projection for running seer, which filters kmers and calculates the association statistics of those passing.
 
+
+## Pheno file
+
 <a name="pheno" />
-Pheno file
---------------
 This is equivalent to a [plink](https://www.cog-genomics.org/plink2/input#pheno) .pheno file. There are three columns, tab separated with no header row. The first two, FID and IID, are identical and are the sample names used in dsm/fsm-lite/dsk. 
 
 The third field is the phenotype. Entirely 0/1 will be interpreted as binary control/case, anything else as quantitative.
 
 Samples with a missing phenotype should be excluded.
 
+
+## Count your k-mers
+
 <a name="count" />
-Count your k-mers
---------------
 First you'll need to count the k-mers which are present in your samples, which is best done from fasta files of assembled reads. Three methods can be used, the output of which can be directly read by kmds and seer.
 
 If possible, we recommend the use of [distributed string mining](https://github.com/HIITMetagenomics/dsm-framework) (dsm) as this is memory efficient and selects all k-mer sizes, rather than being a fixed arbitrary word length. If you do not have a cluster suitable for dsm, then you should try the single core version [fsm-lite](https://github.com/nvalimak/fsm-lite).
@@ -51,9 +53,9 @@ The final step is fairly memory intensive. Taking the union of 21mers in 3000 sa
 
 If using dsk, we've found using kmers between 21 and 41 seems to work well.
 
+## kmds
+
 <a name="kmds" />
-kmds
---------------
 **Update**
 It may be easier and faster to use [mash](http://mash.readthedocs.org) to perform this step. See [this page](https://github.com/johnlees/seer/wiki/Using-mash-rather-than-kmds) for details.
 
@@ -76,9 +78,9 @@ To run the projection, use the subsampled .dsm output files from this first kmds
 
 See the [troubleshooting](https://github.com/johnlees/seer/wiki/Troubleshooting#kmds) section if this stage causes problems
 
+## seer
+
 <a name="seer" />
-seer
---------------
 Type 'seer' with no options to get brief usage, or for a full option listing
 
     seer -h
