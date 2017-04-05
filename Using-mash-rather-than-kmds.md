@@ -1,9 +1,11 @@
 **Update**
 I now prefer this method over kmds. It is the same, but much more efficient CPU and memory-wise.
 
+**NB** please use [v.1.1.3](https://github.com/johnlees/seer/releases/tag/v1.1.3) or later when using this method.
+
 In some cases kmds may be difficult to run/install. If you are in this situation I'd recommend using [mash](http://mash.readthedocs.io/) to generate the distance matrix -- this is fast and efficient, and can be fed directly into the R_mds.pl script.
 
-**NB** to maintain order between the mash distance matrix and the .pheno file, generate the \<assemblies.fa\> part of the command with
+To maintain order between the mash distance matrix and the .pheno file, generate the \<assemblies.fa\> part of the command with
 
     cut -f 1 metadata.pheno | tr '\n' ' '
 
