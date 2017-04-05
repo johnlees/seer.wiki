@@ -8,8 +8,9 @@ Croucher et. al. Nat Gen **6**(45) 656--663 [doi: 10.1038/ng.2625](http://dx.doi
 
 We start with genomes assembled by velvet (in assemblies) and the list of which were resistant and susceptible to penicillin (penicillin.pheno)
 
-<a name="count" />
+
 # Count the k-mers
+<a name="count" />
 
     paste <(ls assemblies | cut -d "." -f 1) <(ls assemblies/*.fa) > fsm_files.txt
     fsm-lite -v -l fsm_files.txt -t tmp_idx -s 10 -S 593 > fsm_kmers.txt
@@ -21,8 +22,10 @@ These first steps count the k-mers from the assemblies and split the output into
 
 This step takes about 4 hours.
 
-<a name="population" />
 # Estimate population structure
+<a name="population" />
+
+Make sure you are using [v1.1.3](https://github.com/johnlees/seer/tree/v1.1.3) or later. The order of samples in `ls assemblies/*.fa` and `cut -f 1 penicillin.pheno` should be the same. Otherwise in the final command give a file with sample names in the order of the former command.
 
     mash sketch -o reference assemblies/*.fa
     mash dist reference.msh reference.msh > mash_distances.txt
@@ -36,8 +39,8 @@ This step takes about 4 hours.
 
 Bacteria are clonal, and so a simple test of association will bring up all variants in a lineage associated with the phenotype as well as the causal variants. By assessing the similarity between samples we can approximate this population structure, and control for it in seer.
 
-<a name="seer" />
 # seer
+<a name="seer" />
 
     seer -k fsm_out00.gz -p penicillin.pheno --struct projection --threads 8 --maf 0.05 > seer00.txt
 
@@ -56,8 +59,8 @@ This can then be filtered to just those kmers positively associated with resista
 
 This runs all the seer jobs in parallel and then filters them. This takes about two hours.
 
-<a name="downstream" />
 # Downstream analysis
+<a name="downstream" />
 
     ~/seer/scripts/hits_to_fastq.pl -k seer_filtered.txt -b 10e-8 > seer_filtered.fastq
     bowtie2 -p 8 --reorder -q -U seer_filtered.fastq --ignore-quals -D 24 -R 3 -N 0 -L 7 -i S,1,0.50 -x Streptococcus_pneumoniae_ATCC_700669_v1 -S seer_filtered.sam
