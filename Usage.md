@@ -94,7 +94,9 @@ See <a href="#kmds">above</a> for how to correctly run the {1..16} commands.
 Various filtering options are available. Note the the default is a MAF of >1%, unadjusted p-value of < 10e-5 and adjusted p-value of < 10e-8.
 
 Output columns are sequence of element, frequency in sample set,
-uncorrected p-value, corrected p-value, beta, standard error, p-values of covariates, comments on regression fit and optionally the samples the sequence element appears in.
+uncorrected p-value (chi-square), corrected p-value (wald test), corrected p-value (likelihood ratio test), effect size (beta), standard error, p-values of covariates, comments on regression fit and optionally the samples the sequence element appears in.
+
+In general, you should use the likelihood ratio test (lrt) p-value for downstream analysis. P-values are not multiple test corrected in the output.
 
 ### Using covariates
 To use covariates add --covar\_file and --covar\_list. The format of the latter is the columns in the --covar\_file to use, comma separated. They are assumed to be categorical, unless a q is added. The covar_file should be tab separated, with the first column containing sample name. For example, to use columns 2, 3 and 5 where column 2 is quantitative, run
