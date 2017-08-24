@@ -8,7 +8,7 @@ Find sequence elements (words/kmers) that are enriched in samples with a given p
 
 See the [usage](https://github.com/johnlees/seer/wiki/Usage) and [interpretation](https://github.com/johnlees/seer/wiki/Interpreting-the-output) pages. There is also a [tutorial](https://github.com/johnlees/seer/wiki/Tutorial).
 
-If you are having trouble with installation or usage, first take a look at the [FAQ](https://github.com/johnlees/seer/wiki/FAQs) and [troubleshooting](https://github.com/johnlees/seer/wiki/Troubleshooting)
+If you are having trouble with installation or usage, first take a look at the [FAQ](https://github.com/johnlees/seer/wiki/FAQs) and [troubleshooting](https://github.com/johnlees/seer/wiki/Troubleshooting).
 
 Published in Nature Communications:
 
