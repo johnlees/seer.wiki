@@ -20,7 +20,10 @@ We start with genomes assembled by velvet (in assemblies) and the list of which 
 
 These first steps count the k-mers from the assemblies and split the output into files to facilitate parallelisation later. We use k-mers to test for association as these allow us to look for both gene and SNP variation simultaneously, and they don't rely on a single reference genome.
 
-This step takes about 4 hours.
+The parameters -s and -S should be set to around 1% and 99% of the sample size respectively.
+
+This step takes about 4 hours. If you are running into issues with disk space you should pipe the `fsm-lite` command directly to `gzip`, and leave out the `split` command.
+
 
 # Estimate population structure
 <a name="population" />
